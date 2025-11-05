@@ -1,0 +1,35 @@
+﻿@model IEnumerable<ControleDeLivros.Models.Livro>
+
+<h1>Lista de Livros</h1>
+<br />
+<a asp-action="Create" class="btn btn-primary">Adicionar Livro</a>
+<br />
+<br />
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<td>@Html.DisplayNameFor(Model => Model.Titulo)</td>
+			<td>@Html.DisplayNameFor(Model => Model.Autor)</td>
+			<td>@Html.DisplayNameFor(Model => Model.AnoPublicacao)</td>
+			<td>@Html.DisplayNameFor(Model => Model.Estoque)</td>
+			<td>@Html.DisplayNameFor(Model => Model.CategoriaId)</td>
+			<td>Ação</td>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var livro in Model)
+		{
+			<tr>
+				<td>@Html.DisplayFor(livroModel => livro.Titulo)</td>
+				<td>@Html.DisplayFor(livroModel => livro.Autor)</td>
+				<td>@Html.DisplayFor(livroModel => livro.AnoPublicacao)</td>
+				<td>@Html.DisplayFor(livroModel => livro.Estoque)</td>
+				<td>@Html.DisplayFor(livroModel => livro.Categoria.Nome)</td>
+				<td>
+					<a asp-action="Edit" class="btn btn-warning" asp-route-id="@livro.Id">Editar</a>
+					<a asp-action="Delete" class="btn btn-danger" asp-route-id="@livro.Id">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

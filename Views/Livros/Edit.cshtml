@@ -1,0 +1,35 @@
+﻿@model ControleDeLivros.Models.Livro
+
+<h1>Editar Livro</h1>
+<br />
+<br />
+<form asp-action="Edit" method="post" class="form-control">
+	<div>
+		<label asp-for="Titulo" class="text-primary fw-bold">Título</label>
+		<input asp-for="Titulo" class="form-control" placeholder="Título..." name="Titulo" id="Titulo" type="text" />
+		<span asp-validation-for="Titulo" class="text-danger"></span>
+	</div>
+	<div>
+		<label asp-for="Autor" class="text-primary fw-bold">Autor</label>
+		<input asp-for="Autor" class="form-control" placeholder="Autor..." name="Autor" id="Autor" type="text" />
+		<span asp-validation-for="Autor" class="text-danger"></span>
+	</div>
+	<div>
+		<label asp-for="AnoPublicacao" class="text-primary fw-bold">Ano de Publicação</label>
+		<input asp-for="AnoPublicacao" class="form-control" placeholder="Ano..." name="AnoPublicacao" id="AnoPublicacao" type="number" />
+		<span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+	</div>
+	<div>
+		<label asp-for="Estoque" class="text-primary fw-bold">Quantidade em Estoque</label>
+		<input asp-for="Estoque" class="form-control" placeholder="Estoque..." name="Estoque" id="Estoque" type="number" />
+		<span asp-validation-for="Estoque" class="text-danger"></span>
+	</div>
+	<div>
+		<label asp-for="Titulo" class="text-primary fw-bold">Categoria</label>
+		<select asp-for="CategoriaId" class="form-control" asp-items="ViewBag.CategoriaId"></select>
+		<span asp-validation-for="Titulo" class="text-danger"></span>
+	</div>
+
+	<button type="submit" class="btn btn-check">Salvar</button>
+	<a asp-action="Index" class="btn btn-danger">Voltar</a>
+</form>
